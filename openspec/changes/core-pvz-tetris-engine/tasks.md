@@ -2,7 +2,7 @@
 
 ## 1. Pure Tetris & SRS Foundation
 
-- [ ] **1.1 Implement PvZ plant tetromino metadata, seeded 7-bag generator, and SRS rotation/T-Spin engine**
+- [x] **1.1 Implement PvZ plant tetromino metadata, seeded 7-bag generator, and SRS rotation/T-Spin engine**
   - Scope: `src/engine/constants.js` (new), `src/engine/tetrominoes.js` (new), `src/engine/srs.js` (new), `tests/engine-srs.test.js` (new)
   - Change: Define the 10x22 well constants, all 7 Plants vs. Zombies plant tetrominoes (Peashooter I, Wall-Nut O, Sunflower T, Chomper S, Cherry Bomb Z, Snow Pea J, Torchwood L) across 4 rotation states, a deterministic seeded 7-bag randomizer, full SRS wall-kick tables (`JLSTZ` and `I`), and the T-Spin corner classifier, with zero imports of `three`, `src/scene`, or `src/ui`.
   - Done when:
@@ -13,7 +13,7 @@
 
 ## 2. Full Tetris + PvZ Lawn Defense Simulation
 
-- [ ] **2.1 Implement headless GameEngine with zombie waves, Sun economy, power-ups, and lawnmowers**
+- [x] **2.1 Implement headless GameEngine with zombie waves, Sun economy, power-ups, and lawnmowers**
   - Scope: `src/engine/zombies.js` (new), `src/engine/gameEngine.js` (new), `tests/engine-game.test.js` (new)
   - Change: Implement the complete deterministic `GameEngine` and 5-lane PvZ zombie wave system (Basic, Conehead, Buckethead, Flag zombies; line-clear pea/frost/cherry volleys; Sun currency; Cherry Bomb, Ice-Shroom, and Jalapeno power-ups; 2 lawnmowers; Hold, Next 4 queue, ghostY, lock delay, scoring, combos, B2B, Perfect Clear; Adventure/Zen/Blitz modes; event bus and `getSnapshot()`).
   - Done when:
@@ -24,7 +24,7 @@
 
 ## 3. Three.js 3D Backyard Lawn & Visual Effects
 
-- [ ] **3.1 Build procedural CanvasTextures, 3D backyard lawn, planter Tetris well, animated zombies, projectiles, and particle VFX**
+- [x] **3.1 Build procedural CanvasTextures, 3D backyard lawn, planter Tetris well, animated zombies, projectiles, and particle VFX**
   - Scope: `src/scene/textures.js` (new), `src/scene/entities.js` (new), `src/scene/particles.js` (new), `src/scene/lawnScene.js` (new), `tests/scene-textures.test.js` (new)
   - Change: Create procedural plant/grass/wood texture generators (safe in Node without DOM via canvas feature detection), 3D Three.js backyard lawn with house porch, fence, clouds, glowing sun, recessed 10x20 garden-planter well, beveled textured 3D plant blocks, translucent ghost piece, animated 3D zombies with distinct hats and HP bars, 3D Peashooter defenders, 3D lawnmowers, flying 3D pea/snow-pea projectiles, particle bursts, 3 camera presets (`classic`, `isometric`, `dramatic`), `preserveDrawingBuffer: true`, `getAtmosphereHooks()`, and a graceful 2D fallback canvas if WebGL context creation fails.
   - Done when:
@@ -35,7 +35,7 @@
 
 ## 4. PvZ Seed-Packet HUD, Controls & App Wiring
 
-- [ ] **4.1 Build PvZ Seed-Packet HUD, keyboard/pointer controller, styles, and wire `src/main.js` with extension hooks**
+- [x] **4.1 Build PvZ Seed-Packet HUD, keyboard/pointer controller, styles, and wire `src/main.js` with extension hooks**
   - Scope: `src/ui/hud.js` (new), `src/ui/controls.js` (new), `src/styles/main.css`, `src/main.js`, `tests/ui-hud.test.js` (new)
   - Change: Build the PvZ wooden/parchment HUD (`start-screen`, mode buttons, `gameplay-hud`, top Seed-Bank with Sun counter, 3 clickable power-up packets, wave bar, `hud-extensions` slot, left Hold/stats sidebar, right Next 4/threat/action-banner sidebar, `pause-overlay`, `gameover-overlay`), DAS/ARR keyboard + button controller, polished PvZ CSS, and `src/main.js` wiring `GameEngine`, `LawnScene`, `GameHud`, `InputController`, `localStorage` high score, `window.__PVZ_TETRIS__` telemetry hook, and `// @extension:audio` + `// @extension:modes-atmosphere` hooks.
   - Done when:
@@ -47,7 +47,7 @@
 
 ## 5. Final Integration & Quality Gate
 
-- [ ] **5.1 Add end-to-end headless simulation integration test and pass all factory gates**
+- [x] **5.1 Add end-to-end headless simulation integration test and pass all factory gates**
   - Scope: `tests/integration.test.js` (new)
   - Change: Add a full-lifecycle integration test exercising Start -> Move/Rotate/Hold/HardDrop -> Line Clear Volley -> Sun Economy -> Power-Ups -> Zombie Wave Progression -> Lawnmower -> Game Over -> Restart, reconcile any deferred notes, and confirm full test suite and Vite production build pass cleanly.
   - Done when:
