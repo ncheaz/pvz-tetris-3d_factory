@@ -1,0 +1,41 @@
+name: Factory Weekly Maintenance Routines
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Every Monday 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      routine:
+        description: 'Routine to run (or all)'
+        required: false
+        default: 'all'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  weekly-maintenance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: npm ci || npm install
+      - name: Run deterministic harness audit
+        run: npx -y -p multi-spec-and-loop m-spec-and-loop maintain --check
+      - name: Run scheduled routines
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+        run: |
+          if [ -n "${{ github.event.inputs.routine }}" ] && [ "${{ github.event.inputs.routine }}" != "all" ]; then
+            npx -y -p multi-spec-and-loop m-spec-and-loop routine run "${{ github.event.inputs.routine }}" --dry-run-if-no-llm
+          else
+            for r in verify-map-audit guardrail-audit dead-code; do
+              npx -y -p multi-spec-and-loop m-spec-and-loop routine run "$r" --dry-run-if-no-llm
+            done
+          fi

@@ -1,0 +1,11 @@
+
+# multi-spec-and-loop runtime artifacts
+worktrees/
+.factory/worktrees/
+.factory/runs/
+.factory/evidence/
+.factory/dashboard.html
+.factory/dashboard-data.json
+.factory/live-status.json
+.factory/live-status/
+openspec/changes/*/.ralph/

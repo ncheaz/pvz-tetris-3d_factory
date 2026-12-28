@@ -1,0 +1,14 @@
+{
+  "name": "pvz-tetris-3d Software Factory",
+  "build": {
+    "dockerfile": "../Dockerfile.factory"
+  },
+  "postCreateCommand": "m-spec-and-loop doctor",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint"
+      ]
+    }
+  }
+}

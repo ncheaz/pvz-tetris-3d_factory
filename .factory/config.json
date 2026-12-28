@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "factory": {
+    "mode": "external",
+    "targetRepo": "../pvz-tetris-3d"
+  },
+  "project": {
+    "name": "pvz-tetris-3d",
+    "surface": "web",
+    "baseBranch": "main",
+    "skillsDir": ".agents/skills",
+    "openspecDir": "openspec"
+  },
+  "vcs": {
+    "strategy": "git-worktree",
+    "worktreeRoot": "worktrees",
+    "branchPrefix": "factory/",
+    "autoCleanupWorktree": false,
+    "symlinkNodeModules": true,
+    "worktreeSetupCommand": ""
+  },
+  "runner": {
+    "tool": "opencode",
+    "idleTimeoutMs": 600000,
+    "maxSessionMs": 1500000,
+    "killGraceMs": 10000
+  },
+  "roles": {
+    "builder": {
+      "model": "deepseek/deepseek-flash",
+      "models": [
+        "deepseek/deepseek-flash"
+      ],
+      "escalateOnRetry": true,
+      "maxIterations": 30,
+      "stallThreshold": 3,
+      "autoCommit": true,
+      "selfHeal": true,
+      "selfHealMaxTries": 3,
+      "postTaskGate": {
+        "enabled": true,
+        "runGuardrails": true,
+        "runCommands": false,
+        "command": ""
+      }
+    },
+    "verifier": {
+      "model": "deepseek/deepseek-flash",
+      "models": [
+        "deepseek/deepseek-flash"
+      ],
+      "useChromeDevToolsMcp": true,
+      "strictEvidence": true,
+      "dynamicPort": true,
+      "startCommand": "npm run dev",
+      "readyUrl": "http://127.0.0.1:5173",
+      "readyTimeoutMs": 45000,
+      "doctorCommand": "",
+      "testCommand": "npm test",
+      "lintCommand": "",
+      "typecheckCommand": ""
+    },
+    "reviewer": {
+      "model": "deepseek/deepseek-flash",
+      "models": [
+        "deepseek/deepseek-flash"
+      ],
+      "minConfidence": 80,
+      "blockOnSeverities": [
+        "critical",
+        "high"
+      ],
+      "autoMergeLowRisk": true,
+      "postPrComments": false
+    },
+    "supervisor": {
+      "model": "deepseek/deepseek-flash",
+      "models": [
+        "deepseek/deepseek-flash"
+      ]
+    },
+    "maintainer": {
+      "model": "deepseek/deepseek-flash",
+      "models": [
+        "deepseek/deepseek-flash"
+      ],
+      "agentsMdMaxLines": 80
+    }
+  },
+  "pipeline": {
+    "maxFixCycles": 2,
+    "defaultConcurrency": 2,
+    "openPrOnPass": false
+  },
+  "chromeDevToolsMcp": {
+    "enabled": true,
+    "command": "npx",
+    "args": [
+      "-y",
+      "chrome-devtools-mcp@latest",
+      "--headless",
+      "--isolated",
+      "--chromeArg=--use-gl=angle",
+      "--chromeArg=--use-angle=swiftshader",
+      "--chromeArg=--enable-unsafe-swiftshader"
+    ]
+  },
+  "routines": {
+    "weekly": [
+      "verify-map-audit",
+      "guardrail-audit",
+      "dead-code"
+    ]
+  }
+}

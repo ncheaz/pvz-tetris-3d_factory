@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "agentsMdMaxLines": 80,
+  "maxDiffFilesForLowRisk": 12,
+  "requiredCommands": [
+    {
+      "id": "vitest",
+      "command": "npm test",
+      "severity": "high"
+    },
+    {
+      "id": "vite-build",
+      "command": "npm run build",
+      "severity": "high"
+    }
+  ],
+  "forbiddenPatterns": [
+    {
+      "id": "no-hardcoded-secrets",
+      "description": "Block committed API keys or private key headers in source changes",
+      "regex": "(-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|sk-[a-zA-Z0-9]{32,}|ghp_[a-zA-Z0-9]{30,})",
+      "includeGlobs": [
+        "**/*"
+      ],
+      "excludeGlobs": [
+        "**/*.md",
+        ".factory/evals/**",
+        "tests/**"
+      ],
+      "severity": "critical",
+      "remediation": "Load credentials from environment variables or a secret manager; never hardcode them."
+    },
+    {
+      "id": "no-debugger-statements",
+      "description": "Disallow leftover debugger statements in committed code",
+      "regex": "^\\s*debugger\\s*;?\\s*$",
+      "includeGlobs": [
+        "**/*.js",
+        "**/*.jsx",
+        "**/*.ts",
+        "**/*.tsx",
+        "**/*.mjs",
+        "**/*.cjs"
+      ],
+      "excludeGlobs": [
+        "tests/**"
+      ],
+      "severity": "high",
+      "remediation": "Remove debugger statements before committing."
+    },
+    {
+      "id": "no-browser-alert",
+      "description": "Disallow blocking browser alert/confirm/prompt dialogs in game code",
+      "regex": "\\b(?:window\\.)?(?:alert|confirm|prompt)\\s*\\(",
+      "includeGlobs": [
+        "src/**/*.js"
+      ],
+      "excludeGlobs": [
+        "tests/**"
+      ],
+      "severity": "high",
+      "remediation": ""
+    }
+  ],
+  "boundaryRules": [
+    {
+      "id": "no-engine-to-scene",
+      "from": "src/engine/**",
+      "forbidImport": "src/scene",
+      "description": "Pure Tetris/PvZ engine must never import Three.js scene modules",
+      "severity": "high",
+      "remediation": ""
+    },
+    {
+      "id": "no-engine-to-three",
+      "from": "src/engine/**",
+      "forbidImport": "three",
+      "description": "Pure Tetris/PvZ engine must remain headless and never import three",
+      "severity": "high",
+      "remediation": ""
+    },
+    {
+      "id": "no-engine-to-ui",
+      "from": "src/engine/**",
+      "forbidImport": "src/ui",
+      "description": "Pure Tetris/PvZ engine must not depend on DOM UI layer",
+      "severity": "high",
+      "remediation": ""
+    },
+    {
+      "id": "no-ui-to-three",
+      "from": "src/ui/**",
+      "forbidImport": "three",
+      "description": "HUD UI layer must stay decoupled from Three.js renderer",
+      "severity": "high",
+      "remediation": ""
+    }
+  ],
+  "riskTiers": {
+    "high": [
+      "**/auth/**",
+      "**/security/**",
+      "**/billing/**",
+      "**/payments/**",
+      "**/migrations/**",
+      ".github/workflows/**",
+      "Dockerfile*",
+      ".factory/guardrails.json"
+    ],
+    "medium": [
+      "package.json",
+      "package-lock.json",
+      "pnpm-lock.yaml",
+      "src/api/**",
+      "src/server/**",
+      "lib/**"
+    ]
+  }
+}

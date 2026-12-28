@@ -1,0 +1,32 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "chrome-devtools-mcp@latest",
+          "--headless",
+          "--isolated"
+        ],
+        "disabled": false
+      },
+      "chrome-devtools-factory": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "chrome-devtools-mcp@latest",
+          "--headless",
+          "--isolated",
+          "--chromeArg=--use-gl=angle",
+          "--chromeArg=--use-angle=swiftshader",
+          "--chromeArg=--enable-unsafe-swiftshader"
+        ],
+        "disabled": false
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+schema: spec-driven
+
+# --- multi-spec-and-loop (AFK / Ralph Wiggum Factory Rules) ---
+context: |
+  Project: pvz-tetris-3d
+  Factory harness: multi-spec-and-loop (away-from-the-keyboard autonomous execution)
+  Read .factory/feature-map/README.md, .factory/rules/architecture.md, and openspec/OPENSPEC-RALPH-BP.md before writing specs or tasks.
+  Expectation: loops run unattended (AFK). Every implementer task must be self-contained, prove its own scoped change works before moving on, and avoid interrupting the operator unless genuinely impossible to decide safely without major rework.
+
+rules:
+  proposal:
+    - "State explicit scope, non-goals, rollout boundaries, and impacted Feature Map entries."
+    - "Resolve all product and policy decisions upfront so execution can run unattended (AFK)."
+  design:
+    - "Resolve all architectural, algorithm, schema, and error-handling policy decisions before tasks start (zero open 'maybe X or Y' items)."
+    - "Respect module boundaries in .factory/guardrails.json and prefer reversible defaults when minor details are unspecified."
+  tasks:
+    - "Follow openspec/OPENSPEC-RALPH-BP.md: every '- [ ]' checkbox must be self-contained with one dominant outcome, Scope, Change, Done when (narrow runnable verifier), and Stop and hand off if."
+    - "Self-validate every task before advancing: each task MUST run its scoped verifier command(s) and pass before marking '- [x]' and moving to the next task. Reserve broad full-suite gates for a pre-flight baseline and a final integration/cleanup task."
+    - "Reserve manual/human-only work strictly for the very end: ZERO '[manual]' checkboxes inside implementer sections. Automate browser/UI checks via chrome-devtools-mcp whenever possible; move truly human-only checks to '## Manual verification (operator-only, post-loop)' using '- [op]' bullets."
+    - "Design for away-from-the-keyboard (AFK) forward progress: do NOT write trigger-happy stop conditions for minor ambiguities, naming/style choices, or non-blocking polish. When a minor issue does not cause major rework, resolve it using existing repo conventions or defer it to the final cleanup/integration task and record it in .ralph/NOTES.md."
+    - "Reserve 'Stop and hand off if:' strictly for genuine unresolvable blockers requiring human consultation: contradictory requirements that would cause major rework, irreversible/destructive changes, missing external secrets/credentials, or broken environment preconditions."
+    - "Include a final integration & cleanup task at the end of tasks.md to reconcile deferred minor fixes, run full quality gates, and update impacted Feature Map docs."
+    - "Run 'm-spec-and-loop build --change <name> --prescan' and 'openspec validate <name> --strict' before starting the loop."

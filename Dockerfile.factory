@@ -1,0 +1,26 @@
+# Ephemeral Cloud Sandbox for multi-spec-and-loop (Builder -> Chrome DevTools Verifier -> Reviewer)
+FROM node:24-bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    jq \
+    curl \
+    ca-certificates \
+    chromium \
+    fonts-liberation \
+    libnss3 \
+    libatk-bridge2.0-0 \
+    libdrm2 \
+    libxkbcommon0 \
+    libgbm1 \
+    libasound2 \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV CHROME_PATH=/usr/bin/chromium
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+
+RUN npm install -g @fission-ai/openspec opencode-ai multi-spec-and-loop chrome-devtools-mcp
+
+WORKDIR /workspace
+ENTRYPOINT ["m-spec-and-loop"]
+CMD ["doctor"]
