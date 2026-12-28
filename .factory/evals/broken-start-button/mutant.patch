@@ -1,0 +1,15 @@
+diff --git a/src/ui/hud.js b/src/ui/hud.js
+index 1111111..2222222 100644
+--- a/src/ui/hud.js
++++ b/src/ui/hud.js
+@@ -384,9 +384,9 @@ export class GameHud {
+     }
+ 
+     if (this.el.startBtn) {
+       this.el.startBtn.addEventListener('click', () => {
+-        this.handlers.onStart?.(this.selectedMode);
++        // Injected mutant regression: Start button click handler is broken
+       });
+     }
+ 
+     for (const [id, button] of Object.entries(this.el.powerUpButtons)) {

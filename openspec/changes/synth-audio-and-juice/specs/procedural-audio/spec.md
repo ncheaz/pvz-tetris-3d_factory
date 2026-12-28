@@ -13,7 +13,7 @@ The audio layer (`src/audio/soundEngine.js`) MUST synthesize all PvZ Tetris soun
 - **THEN** `getState().muted` MUST become `true` and subsequent `play()` calls MUST NOT schedule audio oscillator output while remaining error-free
 
 ### Requirement: Whimsical Lawn Music Sequencer and Engine Event Wiring
-The audio controller (`src/audio/audioController.js`, `src/audio/lawnMusic.js`) MUST subscribe to `GameEngine` events (`lineClear`, `peaVolley`, `tSpin`, `sunEarned`, `zombieDefeated`, `powerUpUsed`, `lawnmowerTriggered`, `gameOver`), trigger matching procedural SFX, modulate the backyard lawn music loop across game states, and mount interactive controls inside `[data-testid="hud-extensions"]`.
+The audio controller (`src/audio/audioController.js`, `src/audio/lawnMusic.js`) MUST subscribe to `GameEngine` events (`pieceLock`, `lineClear`, `peaVolley`, `tSpin`, `sunEarned`, `zombieHit`, `zombieDefeated`, `powerUpUsed`, `lawnmowerTriggered`, `gameOver`), trigger matching procedural SFX, modulate the backyard lawn music loop across game states, and mount interactive controls inside `[data-testid="hud-extensions"]`. `GameEngine` MUST emit `pieceLock` on every lock (carrying `hardDrop: true` when triggered by `hardDrop()`) and `zombieHit` on non-lethal zombie damage so these SFX are reachable in live gameplay.
 
 #### Scenario: Mute toggle and volume slider work in live browser HUD and persist
 - **GIVEN** the game is loaded and started in Chrome

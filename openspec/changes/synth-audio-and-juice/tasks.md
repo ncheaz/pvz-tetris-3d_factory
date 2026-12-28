@@ -2,7 +2,7 @@
 
 ## 1. Procedural Sound Engine & Lawn Music Sequencer
 
-- [ ] **1.1 Implement SoundEngine procedural Web Audio synthesizer and LawnMusicSequencer**
+- [x] **1.1 Implement SoundEngine procedural Web Audio synthesizer and LawnMusicSequencer**
   - Scope: `src/audio/soundEngine.js` (new), `src/audio/lawnMusic.js` (new), `tests/audio.test.js` (new)
   - Change: Build `SoundEngine` with all 17 procedural Web Audio SFX recipes, master gain, mute/volume controls, lazy unlock, and safe no-WebAudio degradation; build `LawnMusicSequencer` with whimsical looping PvZ-style melody, wave tempo scaling, and freeze modulation.
   - Done when:
@@ -12,9 +12,9 @@
 
 ## 2. Audio HUD Widget & Main Extension Wiring
 
-- [ ] **2.1 Implement AudioController HUD widget, audio styles, and wire into `src/main.js` at `@extension:audio`**
-  - Scope: `src/audio/audioController.js` (new), `src/styles/audio.css` (new), `src/main.js`, `tests/audio.test.js`
-  - Change: Build `mountAudioController` rendering `[data-testid="audio-controls"]`, `[data-testid="audio-toggle-btn"]`, and `[data-testid="volume-slider"]` inside `[data-testid="hud-extensions"]`, subscribing to `engine.on('*', ...)`, persisting mute/volume to `localStorage` `'pvz-tetris-3d:audio'`, and wiring it cleanly inside `src/main.js`'s `// @extension:audio` block plus `window.__PVZ_TETRIS__.audio` without modifying `src/engine/`, `src/scene/`, `src/ui/`, or `src/styles/main.css`.
+- [x] **2.1 Implement AudioController HUD widget, audio styles, and wire into `src/main.js` at `@extension:audio`**
+  - Scope: `src/audio/audioController.js` (new), `src/styles/audio.css` (new), `src/main.js`, `src/engine/gameEngine.js` (minimal additive `pieceLock`/`zombieHit` event emissions), `tests/audio.test.js`
+  - Change: Build `mountAudioController` rendering `[data-testid="audio-controls"]`, `[data-testid="audio-toggle-btn"]`, and `[data-testid="volume-slider"]` inside `[data-testid="hud-extensions"]`, subscribing to `engine.on('*', ...)`, persisting mute/volume to `localStorage` `'pvz-tetris-3d:audio'`, wiring it cleanly inside `src/main.js`'s `// @extension:audio` block plus `window.__PVZ_TETRIS__.audio`, and emitting `pieceLock`/`zombieHit` from `GameEngine` so every mapped SFX is reachable; leave `src/scene/`, `src/ui/`, and `src/styles/main.css` untouched.
   - Done when:
     - `npx vitest run tests/audio.test.js` exits 0 covering DOM mount in `[data-testid="hud-extensions"]`, mute toggle `aria-pressed` & `localStorage` persistence, volume slider update, and engine event -> SFX dispatch
     - `npm test` exits 0 and `npm run build` exits 0

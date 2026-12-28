@@ -16,7 +16,7 @@ Add a zero-asset, pure Web Audio API sound effects synthesizer and whimsical Pla
 ## Non-Goals
 
 - External `.mp3` / `.wav` / `.ogg` audio file downloads (all audio is procedurally synthesized so zero network 404s can occur).
-- Editing `src/engine/**`, `src/scene/**`, `src/ui/**`, or `src/styles/main.css` (kept completely untouched for conflict-free parallel execution alongside `almanac-modes-and-atmosphere`).
+- Editing `src/engine/**` beyond minimal additive event emissions needed to wire existing SFX: `GameEngine` emits `pieceLock` from `_lockActive` (with a `hardDrop` flag) and `zombieHit` from `_damageZombie` on non-lethal hits, with no gameplay behavior changes. `src/scene/**`, `src/ui/**`, and `src/styles/main.css` stay completely untouched for conflict-free parallel execution alongside `almanac-modes-and-atmosphere`.
 
 ## Rollout Boundaries
 

@@ -2,7 +2,7 @@
 
 ## 1. Mode Registry, Leaderboard & Achievement Store
 
-- [ ] **1.1 Implement ModeRegistry, wave atmosphere schedule, Almanac catalogs, achievements, and LeaderboardStore**
+- [x] **1.1 Implement ModeRegistry, wave atmosphere schedule, Almanac catalogs, achievements, and LeaderboardStore**
   - Scope: `src/modes/modeRegistry.js` (new), `tests/modes-atmosphere.test.js` (new)
   - Change: Build `ATMOSPHERE_PHASES`, `getAtmospherePhaseForWave`, `PLANT_ALMANAC` (7 plants), `ZOMBIE_ALMANAC` (4 zombies), `ACHIEVEMENTS` (6 badges), and `LeaderboardStore` persisting top-10 scores per mode and unlocked achievements safely to storage.
   - Done when:
@@ -12,7 +12,7 @@
 
 ## 2. Dynamic 3D Day/Sunset/Night Cycle & Camera Framing Polish
 
-- [ ] **2.1 Implement DayNightCycle 3D lighting/fireflies/pumpkins and refine classic camera framing & defender positions**
+- [x] **2.1 Implement DayNightCycle 3D lighting/fireflies/pumpkins and refine classic camera framing & defender positions**
   - Scope: `src/scene/dayNightCycle.js` (new), `src/scene/lawnScene.js`, `tests/modes-atmosphere.test.js`
   - Change: Build `DayNightCycle` attaching to `scene.getAtmosphereHooks()` with smooth sky/fog/sun/hemisphere color transitions, 3D animated fireflies, and 3D glowing carved pumpkin lanterns (safe no-op in headless/2D fallback); refine `CAMERA_PRESETS.classic` (`position: [1.8, 11.6, 31.2]`, `lookAt: [1.8, 10.2, 0]`) and `DEFENDER_POSITIONS` (`x: 6.55`) in `src/scene/lawnScene.js` for unobstructed framing below the top HUD bar.
   - Done when:
@@ -23,7 +23,7 @@
 
 ## 3. Crazy Dave's Almanac UI, REV-001 Fix & Main Extension Wiring
 
-- [ ] **3.1 Implement AlmanacModal UI, fix REV-001 keyboard mode/focus handling, and wire `@extension:modes-atmosphere` in `src/main.js`**
+- [x] **3.1 Implement AlmanacModal UI, fix REV-001 keyboard mode/focus handling, and wire `@extension:modes-atmosphere` in `src/main.js`**
   - Scope: `src/ui/almanacModal.js` (new), `src/styles/almanac.css` (new), `src/ui/hud.js`, `src/ui/controls.js`, `src/main.js`, `tests/modes-atmosphere.test.js`, `tests/ui-hud.test.js`
   - Change: Build `mountAlmanacUI` rendering `[data-testid="atmosphere-badge"]`, `[data-testid="almanac-btn"]` inside `[data-testid="hud-extensions"]`, and `[data-testid="almanac-modal"]` with Plants, Zombies, and Leaderboard & Badges tabs (zero `three` imports in `src/ui/`); add `GameHud#getSelectedMode()` and fix `InputController#handleKeyDown` (`REV-001`) so `Enter` launches the selected mode and focused interactive buttons aren't hijacked; wire `DayNightCycle`, `LeaderboardStore`, and `mountAlmanacUI` cleanly in `src/main.js` at `// @extension:modes-atmosphere` and expose `atmosphere`, `almanac`, and `leaderboard` on `window.__PVZ_TETRIS__`.
   - Done when:

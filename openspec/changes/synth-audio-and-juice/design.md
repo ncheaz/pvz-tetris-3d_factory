@@ -52,6 +52,7 @@ src/styles/
   - Appends a compact wooden PvZ widget (`data-testid="audio-controls"`) into `mountEl` (`[data-testid="hud-extensions"]`):
     - Mute/Unmute button (`data-testid="audio-toggle-btn"`, `aria-pressed` reflects muted state, text shows speaker icon + `SFX ON` / `MUTED`).
     - Compact range slider (`data-testid="volume-slider"`, `min="0"`, `max="100"`, `value="65"`, `aria-label="Master Volume"`).
+  - `GameEngine` emits `pieceLock` from `_lockActive` (with `payload.hardDrop` set by `hardDrop()`) and `zombieHit` from `_damageZombie` on non-lethal hits; `hardDrop` does not double-trigger SFX.
   - Subscribes to `engine.on('*', ...)` to map engine events to SFX & music state:
     - `pieceLock` -> `'pieceLock'` (or `'hardDrop'` if `payload.hardDrop`)
     - `lineClear` -> `'tetris'` if `payload.count >= 4`, else `'lineClear'`
