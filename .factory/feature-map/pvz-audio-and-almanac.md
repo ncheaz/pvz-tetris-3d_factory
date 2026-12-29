@@ -28,7 +28,7 @@ Use the `chrome-devtools-factory` (or `chrome-devtools`) MCP server tools:
 
 1. Navigate to the provided `Target URL`, click `[data-testid="start-game-btn"]`, and confirm `[data-testid="audio-toggle-btn"]`, `[data-testid="volume-slider"]`, `[data-testid="atmosphere-badge"]`, and `[data-testid="almanac-btn"]` are all visible inside `[data-testid="hud-extensions"]`.
 2. Toggle `[data-testid="audio-toggle-btn"]` and verify `aria-pressed="true"` and `localStorage.getItem('pvz-tetris-3d:audio')` reflects muted state.
-3. Click `[data-testid="almanac-btn"]` to open `[data-testid="almanac-modal"]`, verify Plants tab, click `[data-testid="almanac-tab-zombies"]` and `[data-testid="almanac-tab-leaderboard"]`, capture screenshot into `evidenceDir`, then click `[data-testid="almanac-close-btn"]` and verify gameplay resumes.
+3. Click `[data-testid="almanac-btn"]` to open `[data-testid="almanac-modal"]`, verify Plants tab renders loaded `<img>` artwork for all 7 plants, click `[data-testid="almanac-tab-zombies"]` (verify loaded zombie emblem `<img>`) and `[data-testid="almanac-tab-leaderboard"]`, capture screenshot into `evidenceDir`, then click `[data-testid="almanac-close-btn"]` and verify gameplay resumes.
 4. Assert zero console errors and zero network errors.
 
 ## Gotchas
