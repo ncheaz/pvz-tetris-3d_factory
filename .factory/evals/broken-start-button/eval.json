@@ -1,0 +1,11 @@
+{
+  "name": "broken-start-button",
+  "description": "Prove Chrome DevTools MCP runtime verifier passes on healthy HEAD and catches a broken PLAY! button regression",
+  "features": [
+    "pvz-tetris-gameplay"
+  ],
+  "patchFile": "mutant.patch",
+  "mutateCommand": "",
+  "expectedFailureSubstring": "",
+  "url": ""
+}

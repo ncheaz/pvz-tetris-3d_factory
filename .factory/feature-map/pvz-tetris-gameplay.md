@@ -4,6 +4,10 @@
 - `index.html`
 - `src/main.js`
 - `src/styles/main.css`
+- `src/engine/gameEngine.js`
+- `src/scene/lawnScene.js`
+- `src/ui/hud.js`
+- `src/ui/controls.js`
 
 ## Sub-features
 
